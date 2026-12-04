@@ -20,7 +20,8 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 if not SECRET_KEY:
     raise ImproperlyConfigured("SECRET_KEY is missing. Copy .env.example to .env and fill it in.")
 
-DEBUG = os.getenv("DEBUG", "False").lower() == "true"
+RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+DEBUG = os.getenv("DEBUG", "False").lower() == "true" and not RENDER_HOST
 
 
 def _csv(name, default=""):
@@ -31,7 +32,6 @@ ALLOWED_HOSTS = _csv("ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = _csv("CSRF_TRUSTED_ORIGINS")
 
 # Render sets RENDER_EXTERNAL_HOSTNAME (e.g. shoecare.onrender.com) automatically.
-RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_HOST:
     if RENDER_HOST not in ALLOWED_HOSTS:
         ALLOWED_HOSTS.append(RENDER_HOST)
